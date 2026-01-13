@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetWatch - Network Monitor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NetWatch Dashboard</h1>
+            <p class="subtitle">High-Performance Network Monitor with eBPF & DPDK</p>
+        </header>
+
+        <div class="architecture">
+            <div class="component ebpf">
+                <h3>eBPF (Go)</h3>
+                <span class="status" id="ebpf-status">●</span>
+            </div>
+            <div class="component dpdk">
+                <h3>DPDK (C)</h3>
+                <span class="status" id="dpdk-status">●</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <!-- eBPF Stats -->
+            <div class="stat-card">
+                <h3>eBPF Statistics</h3>
+                <div id="ebpf-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Packets:</span>
+                        <span class="stat-value" id="ebpf-total-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Bytes:</span>
+                        <span class="stat-value" id="ebpf-total-bytes">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">TCP Packets:</span>
+                        <span class="stat-value" id="ebpf-tcp-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">UDP Packets:</span>
+                        <span class="stat-value" id="ebpf-udp-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">ICMP Packets:</span>
+                        <span class="stat-value" id="ebpf-icmp-packets">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DPDK Stats -->
+            <div class="stat-card">
+                <h3>DPDK Statistics</h3>
+                <div id="dpdk-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Packets:</span>
+                        <span class="stat-value" id="dpdk-total-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Bytes:</span>
+                        <span class="stat-value" id="dpdk-total-bytes">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">IPv4 Packets:</span>
+                        <span class="stat-value" id="dpdk-ipv4-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">IPv6 Packets:</span>
+                        <span class="stat-value" id="dpdk-ipv6-packets">-</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Non-IP Packets:</span>
+                        <span class="stat-value" id="dpdk-non-ip-packets">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>eBPF Protocol Distribution</h3>
+                <canvas id="ebpf-protocol-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>DPDK Packet Types</h3>
+                <canvas id="dpdk-protocol-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Flows -->
+        <div class="flows-section">
+            <div class="flow-card">
+                <h3>eBPF Top Flows</h3>
+                <div id="ebpf-flows" class="flows-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source IP</th>
+                                <th>Dest IP</th>
+                                <th>Src Port</th>
+                                <th>Dst Port</th>
+                                <th>Protocol</th>
+                                <th>Packets</th>
+                                <th>Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ebpf-flows-body">
+                            <tr><td colspan="7">No data available</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="flow-card">
+                <h3>DPDK Top Flows</h3>
+                <div id="dpdk-flows" class="flows-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source IP</th>
+                                <th>Dest IP</th>
+                                <th>Src Port</th>
+                                <th>Dst Port</th>
+                                <th>Protocol</th>
+                                <th>Packets</th>
+                                <th>Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dpdk-flows-body">
+                            <tr><td colspan="7">No data available</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Last updated: <span id="last-update">-</span></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
